@@ -8,6 +8,11 @@ resource "azurerm_private_dns_zone" "this" {
   name                = var.name
   resource_group_name = data.azurerm_resource_group.this.name
 
+  tags = merge(
+    local.metadata.tags,
+    var.tags
+  )
+
   dynamic "soa_record" {
     for_each = var.soa_record != null ? [1] : []
 

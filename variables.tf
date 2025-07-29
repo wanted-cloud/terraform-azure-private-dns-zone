@@ -32,3 +32,10 @@ variable "virtual_network_links" {
   }))
   default = []
 }
+
+variable "tags" {
+  description = "Tags to be applied to the resource."
+  type        = map(string)
+  default     = {}
+
+}

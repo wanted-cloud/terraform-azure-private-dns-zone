@@ -93,6 +93,14 @@ object({
 
 Default: `null`
 
+### <a name="input_tags"></a> [tags](#input\_tags)
+
+Description: Tags to be applied to the resource.
+
+Type: `map(string)`
+
+Default: `{}`
+
 ### <a name="input_virtual_network_links"></a> [virtual\_network\_links](#input\_virtual\_network\_links)
 
 Description: The virtual network links
