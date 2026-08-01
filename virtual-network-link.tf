@@ -1,12 +1,11 @@
 resource "azurerm_private_dns_zone_virtual_network_link" "this" {
   for_each = { for link in var.virtual_network_links : link.name => link }
 
-  name                  = each.value.name != "" ? each.value.name : azurerm_private_dns_zone.this.name
-  resource_group_name   = azurerm_private_dns_zone.this.resource_group_name
-  private_dns_zone_name = azurerm_private_dns_zone.this.name
-  virtual_network_id    = each.value.virtual_network_id
-  registration_enabled  = each.value.registration_enabled
-  tags                  = merge(local.metadata.tags, each.value.tags)
+  name                 = each.value.name != "" ? each.value.name : azurerm_private_dns_zone.this.name
+  private_dns_zone_id  = azurerm_private_dns_zone.this.id
+  virtual_network_id   = each.value.virtual_network_id
+  registration_enabled = each.value.registration_enabled
+  tags                 = merge(local.metadata.tags, each.value.tags)
 
   timeouts {
     create = try(
